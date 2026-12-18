@@ -1,0 +1,225 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MeditateScreen(),
+    );
+  }
+}
+
+class MeditateScreen extends StatelessWidget {
+  const MeditateScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: const [
+                  Text(
+                    'оаоа',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1E3A8A),
+                    ),
+                  ),
+                  Icon(
+                    Icons.sentiment_satisfied_alt,
+                    color: Color(0xFFDC2626),
+                    size: 30,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    _buildChip('оаоа', isSelected: true),
+                    _buildChip('оаоа'),
+                    _buildChip('оаоа'),
+                    _buildChip('оаоа'),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDC2626),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 60),
+                    const Text(
+                      'оаоа',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const Text(
+                      'оаоа',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    const SizedBox(height: 15),
+                    Row(
+                      children: const [
+                        Icon(
+                          Icons.sentiment_satisfied_alt,
+                          color: Colors.white,
+                          size: 16,
+                        ),
+                        SizedBox(width: 5),
+                        Text(
+                          'оаоа',
+                          style: TextStyle(color: Colors.white, fontSize: 12),
+                        ),
+                        Spacer(),
+                        Text(
+                          'оаоа',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildSmallCard(const Color(0xFF3B82F6)),
+                  ),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: _buildSmallCard(const Color(0xFFEF4444)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 15),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildSmallCard(const Color(0xFF1D4ED8)),
+                  ),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: _buildSmallCard(const Color(0xFFB91C1C)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildChip(String text, {bool isSelected = false}) {
+    return Container(
+      margin: const EdgeInsets.only(right: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+      decoration: BoxDecoration(
+        color: isSelected ? const Color(0xFFDC2626) : const Color(0xFFDBEAFE),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: isSelected ? Colors.white : const Color(0xFF1E3A8A),
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSmallCard(Color color) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          height: 100,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: const Center(
+            child: Icon(
+              Icons.sentiment_satisfied_alt,
+              color: Colors.white,
+              size: 45,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        const Text(
+          'оаоа',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF1E3A8A),
+          ),
+        ),
+        const Text(
+          'оаоа',
+          style: TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+        const SizedBox(height: 5),
+        Row(
+          children: const [
+            Icon(
+              Icons.sentiment_satisfied_alt,
+              color: Color(0xFFDC2626),
+              size: 14,
+            ),
+            SizedBox(width: 4),
+            Text(
+              'оаоа',
+              style: TextStyle(fontSize: 11, color: Colors.grey),
+            ),
+            Spacer(),
+            Text(
+              'оаоа',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1E3A8A),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
